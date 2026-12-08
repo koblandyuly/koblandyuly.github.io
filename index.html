@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Резюме Алихана Кобландыулы</title>
+<meta name="claude:search" content="Интерактивное резюме в виде софтфона: страница начинается с входящего звонка, а разделы резюме открываются кнопками клавиатуры, как в голосовом меню IVR. Есть заготовленный чат с вопросами, подбор под вакансию, мини-викторина о телефонии и версия для печати. На компьютере телефон и панель рядом, на телефоне звонилка на весь экран со шторкой.">
+<meta name="description" content="Интерактивное резюме инженера контакт-центра: ответьте на звонок и выберите раздел на клавиатуре.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Алихан Кобландыулы, инженер контакт-центра">
+<meta property="og:description" content="Интерактивное резюме: ответьте на звонок и выберите раздел на клавиатуре.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion with work polish: a CV that a recruiter opens for 30 seconds
+   IDEA a softphone taking an incoming call; the CV is the IVR menu behind it
+   PICTURE the phone itself: incoming screen, then keypad with real DTMF tones
+   COLOUR white ground, signal blue field behind the phone, call green, hang-up red
+   TYPE Onest 800 display + Onest text (Cyrillic)
+   LAYOUT laptop: blue column with phone left, section panel right; phone: full-screen dialer, sections in a bottom sheet */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#121417,#eef1f5);--mute:light-dark(#566070,#9aa3b2);--line:light-dark(#e2e5ea,#262d38);--surf:light-dark(#f4f6f9,#161b22);--field:light-dark(#0a5cff,#0b2f80);--blue:light-dark(#0a5cff,#7aa6ff);--green:#00a05a;--red:#e6261f;--amber:#ffb400;--scr:#0f141b;--key:#1d2530;--keyh:#283243}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{display:grid;grid-template-rows:auto minmax(0,1fr);background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px max(16px,3vw);border-bottom:1px solid var(--line)}
+.who b{font-weight:800;font-size:18px}
+.who span{color:var(--mute);font-size:14px;margin-left:10px}
+.top nav{display:flex;gap:8px;flex-wrap:wrap}
+.btn{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:14px}
+.btn:hover{border-color:var(--blue)}
+.btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stage{display:grid;grid-template-columns:minmax(400px,42%) minmax(0,1fr);min-height:0}
+.dock{display:grid;place-items:center;padding:24px;min-height:0;overflow:hidden;background:repeating-radial-gradient(circle at 50% 50%,transparent 0 62px,rgb(255 255 255/.07) 62px 64px),var(--field)}
+.phone{width:min(380px,100%);height:min(780px,100%);background:var(--scr);color:#eef1f5;border-radius:46px;border:10px solid #05070a;box-shadow:16px 16px 0 rgb(0 0 0/.2);display:flex;flex-direction:column;overflow:hidden}
+.sbar{display:flex;justify-content:space-between;padding:10px 26px 0;font-size:13px;font-weight:700}
+.sbar i{font-style:normal;letter-spacing:.1em}
+.scr{flex:1;display:flex;flex-direction:column;padding:14px 22px 22px;min-height:0}
+.scr[hidden]{display:none}
+.in{align-items:center;text-align:center}
+.ring{position:relative;width:120px;height:120px;margin:22px auto 14px;display:grid;place-items:center}
+.ring::before,.ring::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--green);animation:pulse 2.4s infinite}
+.ring::after{animation-delay:1.2s}
+@keyframes pulse{from{transform:scale(.9);opacity:.9}to{transform:scale(1.6);opacity:0}}
+.ava{width:104px;height:104px;border-radius:50%;background:linear-gradient(135deg,#00a05a,#0a5cff);display:grid;place-items:center;font-size:36px;font-weight:800;color:#fff;flex:none}
+.lbl{color:#9aa3b2;font-size:14px;margin:0}
+.in h1{font-size:30px;line-height:1.1;letter-spacing:-.02em;margin:6px 0 4px}
+.role{color:#c9d1dc;margin:0;font-size:15px}
+.greet{color:var(--amber);font-size:14px;margin:6px 0 0;min-height:1.4em}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 auto;width:100%}
+.mini div{background:#18202a;border-radius:14px;padding:10px 6px}
+.mini b{display:block;font-size:20px;font-weight:800;white-space:nowrap}
+.mini span{display:block;font-size:13px;line-height:1.25;color:#9aa3b2}
+.acts{display:flex;justify-content:space-between;width:100%;padding:18px 8px 0}
+.act{display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;color:#eef1f5;font-size:14px}
+.act i{width:68px;height:68px;border-radius:50%;display:grid;place-items:center}
+.act svg{width:30px;height:30px;fill:#fff}
+.dec i{background:var(--red)}
+.dec svg,.hang svg{transform:rotate(135deg)}
+.acc i{background:var(--green);animation:nudge 1.6s infinite}
+@keyframes nudge{0%,100%{transform:rotate(0)}8%{transform:rotate(-14deg)}16%{transform:rotate(14deg)}24%{transform:rotate(0)}}
+.chead{display:flex;align-items:center;gap:12px}
+.ava.sm{width:46px;height:46px;font-size:16px}
+.chead b{display:block;font-size:17px;line-height:1.2}
+.chead span{color:#9aa3b2;font-size:14px;font-variant-numeric:tabular-nums}
+.say{margin:14px 0 12px;background:#161d26;border-radius:16px;padding:12px 14px}
+.wave{display:flex;align-items:center;gap:3px;height:30px}
+.wave i{flex:1;background:var(--green);border-radius:2px;height:14%;opacity:.55}
+.talk .wave i{animation:wv .8s ease-in-out infinite alternate;opacity:1}
+@keyframes wv{from{height:14%}to{height:100%}}
+.say p{margin:8px 0 0;font-size:14px;color:#c9d1dc;min-height:2.8em;line-height:1.4}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;margin-top:auto}
+.k{height:62px;border-radius:18px;background:var(--key);border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:background .12s}
+.k b{font-size:24px;font-weight:700;line-height:1}
+.k small{font-size:13px;color:#9aa3b2;line-height:1.1}
+.k:hover{background:var(--keyh)}
+.k.cur{box-shadow:inset 0 0 0 2px var(--green)}
+.k.on{background:var(--green)}
+.k.on small{color:#fff}
+.hang{margin:14px auto 0;width:60px;height:60px;border-radius:50%;background:var(--red);border:0;display:grid;place-items:center;flex:none}
+.hang svg{width:28px;height:28px;fill:#fff}
+.end{align-items:center;justify-content:center;text-align:center;gap:6px}
+.end h1{font-size:26px;margin:14px 0 0}
+.end p{color:#9aa3b2;margin:0 0 18px;font-variant-numeric:tabular-nums}
+.end .btn{background:#1d2530;border-color:#2c3644;color:#eef1f5;width:100%;max-width:240px;min-height:48px}
+.end .btn.go{background:var(--green);border-color:var(--green)}
+.panel{overflow:auto;min-height:0;padding:clamp(24px,3.5vw,48px) clamp(16px,4vw,56px);background:var(--bg)}
+.sheet-head{display:none}
+.view{max-width:780px}
+h2{font-size:clamp(30px,3.4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;font-weight:800}
+h3{font-size:20px;line-height:1.2;margin:0 0 6px}
+.lead{font-size:17px;color:var(--mute);margin:0 0 24px;max-width:62ch}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:8px 16px;list-style:none;padding:0;margin:0}
+.kl{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 4px}
+.kl:hover b{color:var(--blue)}
+.kl span{display:flex;flex-direction:column}
+.kl small{color:var(--mute);font-size:14px;line-height:1.3}
+kbd{display:inline-grid;place-items:center;min-width:34px;height:34px;border-radius:10px;background:var(--surf);border:1px solid var(--line);font:700 16px/1 Onest,system-ui,sans-serif;flex:none}
+.job{display:grid;grid-template-columns:10em minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.job time{color:var(--mute);font-size:14px;font-weight:600}
+.job .sub{color:var(--mute);margin:0 0 8px}
+ul.b{margin:0;padding-left:1.15em}
+ul.b li{margin:5px 0}
+.grp{display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:22px 28px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{padding:3px 10px;border-radius:999px;background:var(--surf);border:1px solid var(--line);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:14px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card p{margin:0 0 10px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));border-top:2px solid var(--ink)}
+.figs div{padding:14px 16px 16px 0;border-bottom:1px solid var(--line)}
+.figs b{display:block;font-size:clamp(32px,3.2vw,44px);font-weight:800;letter-spacing:-.02em;line-height:1.05;white-space:nowrap}
+.figs span{color:var(--mute);font-size:15px}
+.chat{display:flex;flex-direction:column;gap:10px;margin:0 0 18px}
+.q{align-self:flex-end;background:var(--field);color:#fff;border-radius:16px 16px 4px 16px;padding:10px 14px;max-width:85%}
+.a{align-self:flex-start;background:var(--surf);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:10px 14px;max-width:85%}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:15px;text-align:left}
+.opt:hover{border-color:var(--blue)}
+.opt:disabled{opacity:.45;cursor:default}
+.opt.ok{background:color-mix(in srgb,var(--green) 16%,transparent);border-color:var(--green);opacity:1}
+.opt.no{background:color-mix(in srgb,var(--red) 14%,transparent);border-color:var(--red);opacity:1}
+.step{color:var(--mute);font-size:14px;font-weight:600;margin:0 0 6px}
+.res{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 16px}
+.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative;margin:26px 0 8px}
+.route::before{content:"";position:absolute;left:10%;right:10%;top:13px;height:6px;background:var(--field);border-radius:3px}
+.st{position:relative;text-align:center;padding:0 6px}
+.st i{display:block;width:32px;height:32px;margin:0 auto 10px;border-radius:50%;background:var(--bg);border:6px solid var(--field)}
+.st b{display:block;font-size:15px;line-height:1.25}
+.st span{display:block;font-size:13px;color:var(--mute);margin-top:4px;line-height:1.35}
+.contact{display:grid;gap:10px;max-width:30em}
+.contact div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.contact a{color:var(--blue);font-weight:700;font-size:18px;overflow-wrap:anywhere}
+.full h2{margin-bottom:4px}
+.full section{margin-top:22px}
+.full h4{font-size:15px;margin:14px 0 4px}
+.full p{margin:4px 0}
+.note{color:var(--mute);font-size:13px;margin:28px 0 0}
+.ok-t{color:var(--green);font-weight:700}
+.gh{font-size:15px;margin:14px 0 4px}
+.mute{color:var(--mute);font-size:14px}
+@media(max-width:760px){
+.who span{display:none}
+.btn{min-height:36px;padding:0 10px;font-size:13px}
+.stage{grid-template-columns:minmax(0,1fr)}
+.dock{padding:0;background:var(--scr)}
+.phone{width:100%;height:100%;border:0;border-radius:0;box-shadow:none}
+.sbar{display:none}
+.scr{padding:14px max(16px,env(safe-area-inset-left,0px)) max(18px,env(safe-area-inset-bottom,0px))}
+.k{height:clamp(52px,8.5svh,72px)}
+.panel{position:fixed;left:0;right:0;bottom:0;height:88%;border-radius:20px 20px 0 0;transform:translateY(105%);transition:transform .28s ease;box-shadow:0 -12px 30px rgb(0 0 0/.35);z-index:5;padding-top:0}
+.panel.open{transform:none}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--bg);padding:12px 0 10px;margin-bottom:8px;z-index:1;border-bottom:1px solid var(--line)}
+.grip{width:40px;height:5px;border-radius:3px;background:var(--line)}
+}
+@media(max-width:600px){
+.job{grid-template-columns:minmax(0,1fr);gap:4px}
+.route{grid-template-columns:minmax(0,1fr);gap:14px;margin-left:4px}
+.route::before{left:13px;right:auto;top:8px;bottom:8px;width:6px;height:auto}
+.st{display:grid;grid-template-columns:32px minmax(0,1fr);gap:0 14px;text-align:left;padding:0}
+.st i{margin:0;grid-row:span 2}
+}
+@media(min-width:761px) and (max-height:760px){
+.k{height:50px}.ring{width:96px;height:96px;margin:10px auto}.ava{width:84px;height:84px;font-size:30px}.say{margin:10px 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+html,body{height:auto;overflow:visible;display:block;background:#fff;color:#000}
+.top,.dock,.sheet-head,.note{display:none!important}
+.stage{display:block}
+.panel{position:static;transform:none;overflow:visible;height:auto;padding:0;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="who"><b>Кобландыулы Алихан</b><span>Инженер КЦ · VoIP · Full-Stack · LLM</span></div>
+  <nav>
+    <button class="btn" id="snd" aria-pressed="false">Звук: выкл</button>
+    <button class="btn" data-k="#">Резюме целиком</button>
+    <button class="btn solid" id="pdf">Скачать PDF</button>
+  </nav>
+</header>
+<main class="stage">
+  <section class="dock" aria-label="Телефон">
+    <div class="phone">
+      <div class="sbar"><span id="clock">9:41</span><i>▂▄▆ 5G ▮</i></div>
+      <div class="scr in" id="s-in">
+        <div class="ring"><div class="ava">АК</div></div>
+        <p class="lbl">Входящий звонок</p>
+        <h1>Алихан Кобландыулы</h1>
+        <p class="role">Инженер контакт-центра</p>
+        <p class="greet" id="greet"></p>
+        <div class="mini">
+          <div><b>37</b><span>клиентов</span></div>
+          <div><b>350K+</b><span>звонков за 30 дней</span></div>
+          <div><b>100+</b><span>релизов</span></div>
+        </div>
+        <div class="acts">
+          <button class="act dec" data-k="#"><i><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></i>Сразу резюме</button>
+          <button class="act acc" id="accept"><i><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></i>Ответить</button>
+        </div>
+      </div>
+      <div class="scr" id="s-call" hidden>
+        <div class="chead"><div class="ava sm">АК</div><div><b>Алихан Кобландыулы</b><span id="timer">00:00</span></div></div>
+        <div class="say" id="say"><div class="wave" id="wave"></div><p id="prompt"></p></div>
+        <div class="pad" id="pad"></div>
+        <button class="hang" id="hang" aria-label="Завершить звонок"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></button>
+      </div>
+      <div class="scr end" id="s-end" hidden>
+        <div class="ava">АК</div>
+        <h1>Звонок завершён</h1>
+        <p id="dur">00:00</p>
+        <button class="btn go" id="redial">Перезвонить</button>
+        <button class="btn" data-k="0">Связаться с кандидатом</button>
+        <button class="btn" data-k="#">Резюме целиком</button>
+      </div>
+    </div>
+  </section>
+  <section class="panel" id="panel" aria-live="polite">
+    <div class="sheet-head"><span class="grip"></span><button class="btn" id="close">Назад к звонку</button></div>
+    <div class="view" id="view"></div>
+  </section>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const KEYS=['1','2','3','4','5','6','7','8','9','*','0','#'];
+const LBL={'1':'Опыт','2':'Навыки','3':'Проекты','4':'AI-чат','5':'Подбор','6':'Цифры','7':'Подход','8':'Игра','9':'О сайте','*':'Меню','0':'Оператор','#':'Резюме'};
+const TTL={'1':'Опыт работы','2':'Навыки','3':'Проекты','4':'AI-ассистент','5':'Подбор под вакансию','6':'Главное в цифрах','7':'Как я работаю','8':'Мини-игра','9':'Как сделана страница','*':'Главное меню','0':'Соединить с оператором','#':'Резюме целиком'};
+const DSC={'1':'Колл-центр, VoIP и своя платформа','2':'Телефония, разработка, AI, DevOps','3':'Платформа КЦ, тикеты, Zoom, аналитика','4':'Ответы на частые вопросы','5':'Два вопроса, и вы видите нужное','6':'Масштаб и результаты','7':'От бэкапа до мониторинга','8':'Четыре вопроса о телефонии','9':'DTMF, Web Audio, адаптивность','*':'Вернуться к списку','0':'Телефон, WhatsApp, почта','#':'Обычная версия и PDF'};
+const EXP=[
+{t:'Инженер КЦ / Full-Stack Developer',s:'Платформа облачного контакт-центра для медицинских организаций',d:'Июль 2026 — сейчас',b:[
+'Единолично разработал с нуля платформу контакт-центра: Asterisk/FreePBX, WebRTC, Node.js, React, TypeScript, MySQL, Docker. Около 200 тыс. строк кода, 60 тыс. строк тестов, 100+ релизов.',
+'Масштабировал платформу с 1 до 37 организаций-клиентов за 3,5 месяца. Мультитенантная архитектура с изоляцией данных и SIP-инфраструктуры.',
+'Свёл четыре поколения сборок в единую кодовую базу на 27 доменах: закрыл 42 расхождения в 10 ветках.',
+'Выстроил CI/CD и контролируемый деплой через GitLab: выпуск раскатывается на 9 серверов за одну ночь.',
+'Внедрил мониторинг (контроль дрейфа конфигурации, тестовые звонки, алерты по транкам, Grafana) и резервное копирование с копией в S3.',
+'Реализовал рабочее место оператора в браузере, супервизорский контроль, IVR-конструктор, кампании обзвона, очереди, отчётность на 80 метрик.',
+'Платформа голосовых роботов на LiveKit: более 350 тыс. звонков за 30 суток.']},
+{t:'Системный программист · Инженер колл-центра',s:'Настройка колл-центров на облачной платформе компании, VoIP, Help Desk',d:'Июль 2025 — июль 2026',g:[
+['Колл-центр',[
+'Полный цикл настройки облачного колл-центра под требования заказчика: от ТЗ до запуска.',
+'IVR-сценарии и голосовые роботы: логика меню, распознавание речи, переводы.',
+'Исходящие кампании автообзвона: приоритеты, расписания, правила обхода. Логика перезвонов (callback), чтобы не терять обращения.',
+'Call-скрипты с нуля под разные продукты и аудитории, интеграция с CRM, тестирование сценариев перед запуском.',
+'Запустил контакт-центр для сети медицинских учреждений в двух городах: в срок и без критических инцидентов на старте.',
+'NPS-проект для крупного телеком-оператора: обзвон по базам, сбор и структурирование обратной связи.',
+'Линия телемедицинской поддержки: многоканальная входящая линия с высоким SLA.',
+'Снижал долю пропущенных звонков за счёт оптимизации маршрутизации и IVR.']],
+['VoIP',[
+'Администрирование Asterisk/FreePBX: dial-планы, очереди, ring-группы, SIP-транки, кодеки G.711/G.729, QoS.',
+'Диагностика jitter и packet loss, мониторинг качества голоса и нагрузки КЦ в Grafana.',
+'Массовое развёртывание softphone (MicroSIP, Zoiper), обучение операторов.']],
+['Help Desk и помощь руководителю',[
+'Помогал руководителю IT-отдела: направлял техподдержку, повышал качество её работы, работал с заказчиками, выезжал на объекты, урегулировал технические конфликты.',
+'Help Desk L1/L2 для 100+ сотрудников: Active Directory, VPN, LAN, мониторинг Zabbix. Разработал базу знаний (runbooks) для первой линии.']]]}];
+const PH='+7 700 728 77 77',PHR='+77007287777',EM=['alikhankobl','mail.ru'].join('@');
+const SK=[
+{h:'Телефония и контакт-центр',c:['Asterisk','FreePBX','SIP','PJSIP','WebRTC','SIP-транки','RTP','G.711 / G.729','QoS','Dial plan','IVR','ACD','Очереди','Ring-группы','Автообзвон','Callback','Call-скрипты','NPS-обзвон','CDR','Запись разговоров','Прослушка и суфлёр','Голосовые роботы','LiveKit','Интеграция с CRM','Omnichannel']},
+{h:'Разработка',c:['Node.js','Express','TypeScript','JavaScript','React 19','Vite','REST API','WebSocket','MySQL','SQL','Git','GitLab CI/CD','Автотесты','Multi-tenant SaaS']},
+{h:'AI и LLM',c:['LLM-интеграции','Structured Output','Prompt Engineering','STT','Речевая аналитика','Классификация обращений','AI-assisted development']},
+{h:'DevOps и инфраструктура',c:['Linux','Docker','S3','Backup / DR','Grafana','Zabbix','Алертинг','Canary-проверки','VPN']},
+{h:'IT-поддержка',c:['Help Desk','L1/L2','SLA','Runbooks','Active Directory','GPO','RDP','LAN','SFTP','IP-видеонаблюдение']},
+{h:'Люди и процессы',c:['Координация техподдержки','Контроль качества','Работа с заказчиками','Выезды на объекты','От ТЗ до запуска','Обучение операторов']}];
+const PRJ=[
+{h:'Платформа контакт-центра',p:'Облачный КЦ для 37 медицинских организаций: оператор в браузере, IVR, очереди, обзвон, отчёты, мониторинг.',c:['Asterisk','Node.js','React','MySQL']},
+{h:'Запуски колл-центров',p:'Сеть медицинских учреждений в двух городах, NPS-обзвон для крупного телеком-оператора, линия телемедицинской поддержки.',c:['IVR','Автообзвон','Callback','CRM']},
+{h:'Омниканальная тикет-система',p:'Единая очередь из Telegram, WhatsApp и email. Классификация, маршрутизация по организациям, защита от дублей.',c:['WhatsApp','IMAP/SMTP','LLM']},
+{h:'Платформа записей Zoom',p:'Автоматическое сохранение записей встреч в своё хранилище и ссылки для доступа.',c:['Zoom API','Хранилище']},
+{h:'Речевая аналитика',p:'Транскрибация звонков и оценка качества разговора через LLM, алерты при отклонениях от стандарта.',c:['STT','LLM','Structured Output']}];
+const FIGS=[['37','организаций-клиентов: с одного в августе до 37 в ноябре 2026'],['350K+','звонков голосовых роботов за 30 суток'],['100+','релизов платформы с июля 2026'],['~200K','строк кода, которые ведёт один разработчик'],['27/27','доменов под контролем дрейфа и тестовых звонков'],['9','серверов обновляются за одну ночь']];
+const FAQ=[
+['Был опыт запуска колл-центров?','Да. Год настраивал колл-центры на облачной платформе от ТЗ до запуска: IVR, автообзвон, callback, call-скрипты, интеграция с CRM. Среди запусков сеть медицинских учреждений в двух городах, NPS-обзвон для крупного телеком-оператора и линия телемедицинской поддержки.'],
+['Какой опыт с Asterisk и FreePBX?','Полтора года. Сначала администрирование и настройка колл-центров на готовой платформе, с июля 2026 собственная платформа в Docker на нескольких серверах: SIP-транки, очереди, IVR, запись разговоров, операторы в браузере через WebRTC.'],
+['Работал с LLM?','Да, и в продукте, и в разработке. После STT-транскрибации LLM оценивает качество разговора через structured output, в тикет-системе классифицирует обращения. В разработке использую AI-ассистентов, это помогает одному вести платформу на 200 тыс. строк.'],
+['Как один человек тянет 37 клиентов?','Стандартизацией и автоматизацией: единая кодовая база, раскатка по релиз-тегам на 9 серверов за ночь, контроль дрейфа конфигурации и тестовые звонки на всех 27 доменах, алерты только при аварии.'],
+['Что с надёжностью?','Ночные дампы с 10 серверов, вторая копия на отдельном диске 60 дней, внешняя копия в S3, страховочный набор перед каждой раскаткой. Тестовый звонок и алерты по транкам ловят проблему раньше клиента.'],
+['Умеет работать с людьми?','Год помогал руководителю IT-отдела: направлял техподдержку и следил за качеством, работал с заказчиками, выезжал на объекты, помогал урегулировать технические конфликты.'],
+['С чего начнёт у нас?','С аудита: снимок текущей конфигурации, бэкап и список рисков. Затем быстрые улучшения, которые видны в отчётах, и только потом большие изменения, волнами и с возможностью отката.']];
+const Q1=[['cc','Инженер колл-центра'],['voip','Инженер телефонии (VoIP)'],['dev','Разработчик Node.js / React'],['llm','LLM и автоматизация'],['help','Help Desk и поддержка']];
+const Q2=[['zero','Запустить с нуля'],['order','Навести порядок в том, что есть'],['auto','Автоматизировать рутину']];
+const R1={cc:['Запускаю колл-центры от ТЗ до первого звонка',['Настройка КЦ под заказчика: IVR, очереди, автообзвон, callback, call-скрипты, CRM','Запуски: сеть медицинских учреждений в двух городах, NPS-обзвон для телеком-оператора, линия телемедицины','Сейчас моя собственная платформа обслуживает 37 организаций']],
+voip:['Инженер телефонии, который сам пишет софт',['Asterisk, FreePBX, SIP и WebRTC в бою у 37 организаций','IVR, очереди, автообзвон, callback, запись разговоров','Мониторинг транков и тестовые звонки на 27 доменах']],
+dev:['Full-stack разработчик с экспертизой в телефонии',['Node.js, Express, React 19, TypeScript, MySQL','Около 200 тыс. строк кода, 100+ релизов, CI/CD в GitLab','Мультитенантная архитектура с изоляцией данных']],
+llm:['Применяю LLM там, где они экономят время',['STT-транскрибация и оценка качества звонков через LLM','Классификация и маршрутизация обращений в тикет-системе','AI-assisted разработка: один человек ведёт большую платформу']],
+help:['Поддержка, которой можно доверить инфраструктуру',['L1/L2 для 100+ сотрудников: Active Directory, VPN, LAN','База знаний (runbooks) для первой линии','Координация техподдержки и работа с заказчиками на объектах']]};
+const R2={zero:'Запуск с нуля мой основной опыт: платформа контакт-центра выросла от первого клиента до 37 за 3,5 месяца.',order:'Наводить порядок тоже умею: свёл четыре поколения сборок в одну кодовую базу и поставил всё под мониторинг.',auto:'Автоматизация привычка: раскатка на 9 серверов за ночь, алерты вместо ручных проверок, скрипты для рутины.'};
+const TV=[
+['Сколько частот звучит, когда вы нажимаете цифру на телефоне?',['Одна','Две','Три'],1,'Две: DTMF означает dual-tone. Например, «5» это 770 и 1336 Гц. Эта страница играет их по-настоящему, включите звук.'],
+['Какой кодек обычно используется в телефонной сети?',['G.711','MP3','H.264'],0,'G.711: 64 кбит/с без сжатия, стандарт обычной телефонии.'],
+['За что отвечает SIP?',['Устанавливает и завершает звонок','Передаёт сам голос','Шифрует диск сервера'],0,'SIP договаривается о звонке, а голос идёт отдельно по RTP.'],
+['Что такое IVR?',['Голосовое меню','Тип кабеля','Протокол почты'],0,'Голосовое меню. Вы уже прошли одно, когда открыли этот раздел.']];
+const ROUTE=[['Снимок','конфигурация и бэкап до любой правки'],['Правка','в одной кодовой базе, с тестами'],['Ревью','независимая проверка изменений'],['Раскатка','релиз-тег, волнами, с откатом'],['Мониторинг','тестовый звонок и алерты']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const chips=a=>'<div class="chips">'+a.map(x=>'<span>'+x+'</span>').join('')+'</div>';
+const ul=a=>'<ul class="b">'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+const jobs=()=>EXP.map(j=>'<div class="job"><time>'+j.d+'</time><div><h3>'+j.t+'</h3><p class="sub">'+j.s+'</p>'+(j.g?j.g.map(x=>'<h4 class="gh">'+x[0]+'</h4>'+ul(x[1])).join(''):ul(j.b))+'</div></div>').join('');
+let qz={a:null},tv={i:0,score:0,done:false},asked=[];
+const V={
+'*':()=>'<h2>Резюме, которое берёт трубку</h2><p class="lead">Ответьте на звонок и выбирайте разделы на клавиатуре телефона, как в голосовом меню. Цифры на клавиатуре компьютера тоже работают.</p><ul class="keys">'+KEYS.filter(k=>k!=='*').map(k=>'<li><button class="kl" data-k="'+k+'"><kbd>'+k+'</kbd><span><b>'+TTL[k]+'</b><small>'+DSC[k]+'</small></span></button></li>').join('')+'</ul>',
+'1':()=>'<h2>Опыт работы</h2><p class="lead">С июля 2025 в одной компании: год настройки и запуска колл-центров, VoIP и поддержки, затем собственная платформа контакт-центра.</p>'+jobs(),
+'2':()=>'<h2>Навыки</h2><p class="lead">Телефония, разработка и эксплуатация в одном человеке.</p><div class="grp">'+SK.map(g=>'<div><h3>'+g.h+'</h3>'+chips(g.c)+'</div>').join('')+'</div>',
+'3':()=>'<h2>Проекты</h2><p class="lead">Главный проект работает у 37 организаций. До него были запуски колл-центров для заказчиков, а остальные проекты решают соседние задачи поддержки и контроля качества.</p><div class="cards">'+PRJ.map(p=>'<div class="card"><h3>'+p.h+'</h3><p>'+p.p+'</p>'+chips(p.c)+'</div>').join('')+'</div>',
+'4':()=>'<h2>Спросите кандидата</h2><p class="lead">Ответы подготовлены заранее, без обращения к нейросети, поэтому в них нет выдумок.</p><div class="chat" id="chat">'+asked.map(i=>'<div class="q">'+FAQ[i][0]+'</div><div class="a">'+FAQ[i][1]+'</div>').join('')+'</div><div class="opts">'+FAQ.map((f,i)=>'<button class="opt" data-ask="'+i+'"'+(asked.includes(i)?' disabled':'')+'>'+f[0]+'</button>').join('')+'</div>',
+'5':()=>{
+if(!qz.a)return '<h2>Подбор под вакансию</h2><p class="step">Вопрос 1 из 2</p><p class="lead">Кого вы ищете?</p><div class="opts">'+Q1.map(o=>'<button class="opt" data-q1="'+o[0]+'">'+o[1]+'</button>').join('')+'</div>';
+if(!qz.b)return '<h2>Подбор под вакансию</h2><p class="step">Вопрос 2 из 2</p><p class="lead">Какая задача будет первой?</p><div class="opts">'+Q2.map(o=>'<button class="opt" data-q2="'+o[0]+'">'+o[1]+'</button>').join('')+'</div>';
+const r=R1[qz.a];
+return '<h2>'+r[0]+'</h2><div class="res"><ul class="b">'+r[1].map(x=>'<li>'+x+'</li>').join('')+'</ul></div><p class="lead">'+R2[qz.b]+'</p><div class="opts"><button class="opt" data-k="0">Связаться</button><button class="opt" data-k="#">Резюме целиком</button><button class="opt" data-qr="1">Пройти заново</button></div>';},
+'6':()=>'<h2>Главное в цифрах</h2><p class="lead">Платформа контакт-центра за пять месяцев, с июля по декабрь 2026.</p><div class="figs">'+FIGS.map(f=>'<div><b>'+f[0]+'</b><span>'+f[1]+'</span></div>').join('')+'</div>',
+'7':()=>'<h2>Как я работаю</h2><p class="lead">Каждое изменение проходит один маршрут, поэтому 37 клиентов обновляются без сюрпризов.</p><div class="route">'+ROUTE.map(r=>'<div class="st"><i></i><b>'+r[0]+'</b><span>'+r[1]+'</span></div>').join('')+'</div>',
+'8':()=>{
+if(tv.done)return '<h2>Счёт: '+tv.score+' из '+TV.length+'</h2><p class="lead">'+(tv.score===TV.length?'Отлично, вы разбираетесь в телефонии. Остальное обсудим на собеседовании.':'Остальное с удовольствием расскажу на собеседовании.')+'</p><div class="opts"><button class="opt" data-tvr="1">Сыграть ещё</button><button class="opt" data-k="0">Связаться</button></div>';
+const t=TV[tv.i];
+return '<h2>Мини-игра</h2><p class="step">Вопрос '+(tv.i+1)+' из '+TV.length+' · счёт '+tv.score+'</p><p class="lead">'+t[0]+'</p><div class="opts" id="tvo">'+t[1].map((o,i)=>'<button class="opt" data-tv="'+i+'">'+o+'</button>').join('')+'</div><p id="tvx"></p>';},
+'9':()=>'<h2>Как сделана страница</h2><p class="lead">Маленький пример того, как я подхожу к продукту.</p><ul class="b"><li>Один статичный HTML-файл без библиотек и сервера.</li><li>Тоны клавиш настоящие DTMF: две частоты на клавишу, 697–941 и 1209–1477 Гц, генерируются Web Audio API. Звук выключен по умолчанию.</li><li>На компьютере телефон и панель рядом, на телефоне звонилка на весь экран и выезжающая шторка.</li><li>Ссылка с параметром ?v=Компания показывает приветствие для команды.</li><li>Кнопка «Скачать PDF» печатает обычную версию резюме.</li><li>Сделано вместе с AI-ассистентом, так же, как я работаю над продуктом.</li></ul>',
+'0':()=>'<h2>Соединяю с оператором</h2><p class="lead">Оператор здесь это я. Звоните или пишите.</p><div class="contact"><div><a href="tel:'+PHR+'">'+PH+'</a><button class="btn" data-copy="'+PH+'">Копировать</button></div><div><a href="https://wa.me/77007287777" target="_blank" rel="noopener">Написать в WhatsApp</a><span class="mute">тот же номер</span></div><div><a href="mailto:'+EM+'">'+EM+'</a><button class="btn" data-copy="'+EM+'">Копировать</button></div></div><p id="cp" class="ok-t"></p>',
+'#':()=>'<article class="full"><h2>Кобландыулы Алихан</h2><p class="lead">19 лет · Инженер контакт-центра · VoIP · Full-Stack (Node.js, React) · LLM<br>'+PH+' · '+EM+'</p><section><h3>Профиль</h3><p>Инженер контакт-центра и full-stack разработчик с опытом IP-телефонии: Asterisk, FreePBX, SIP, WebRTC. Единолично разработал облачную мультитенантную платформу контакт-центра, которая за 3,5 месяца выросла с 1 до 37 организаций-клиентов. Применяю LLM в продуктах и в разработке.</p></section><section><h3>Опыт работы</h3>'+jobs()+'</section><section><h3>Навыки</h3>'+SK.map(g=>'<h4>'+g.h+'</h4><p>'+g.c.join(' · ')+'</p>').join('')+'</section><section><h3>Проекты</h3>'+PRJ.map(p=>'<h4>'+p.h+'</h4><p>'+p.p+'</p>').join('')+'</section></article>'};
+const view=$('#view'),panel=$('#panel'),mob=matchMedia('(max-width:760px)');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let state='in',t0=0,tick=null,sound=false,ac=null,cur='*',typing=null,talkT=null;
+$('#pad').innerHTML=KEYS.map(k=>'<button class="k" data-k="'+k+'" aria-label="'+k+': '+TTL[k]+'"><b>'+k+'</b><small>'+LBL[k]+'</small></button>').join('');
+$('#wave').innerHTML=Array.from({length:26},(_,i)=>'<i style="animation-delay:-'+((i*137)%800)/1000+'s"></i>').join('');
+const F={'1':[697,1209],'2':[697,1336],'3':[697,1477],'4':[770,1209],'5':[770,1336],'6':[770,1477],'7':[852,1209],'8':[852,1336],'9':[852,1477],'*':[941,1209],'0':[941,1336],'#':[941,1477]};
+function tone(k){
+if(!sound||!F[k])return;
+try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime,g=ac.createGain();g.connect(ac.destination);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.1,t+.01);g.gain.setValueAtTime(.1,t+.14);g.gain.linearRampToValueAtTime(0,t+.16);F[k].forEach(f=>{const o=ac.createOscillator();o.frequency.value=f;o.connect(g);o.start(t);o.stop(t+.17);});}catch(e){}
+}
+function say(text){
+const p=$('#prompt');clearInterval(typing);
+$('#say').classList.add('talk');clearTimeout(talkT);talkT=setTimeout(()=>$('#say').classList.remove('talk'),reduce?0:Math.min(3000,500+text.length*28));
+if(reduce){p.textContent=text;return;}
+let i=0;p.textContent='';typing=setInterval(()=>{p.textContent=text.slice(0,++i);if(i>=text.length)clearInterval(typing);},22);
+}
+const mmss=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function show(id){['#s-in','#s-call','#s-end'].forEach(x=>$(x).hidden=x!==id);}
+function accept(){
+state='call';show('#s-call');t0=Date.now();clearInterval(tick);$('#timer').textContent='00:00';
+tick=setInterval(()=>{$('#timer').textContent=mmss(Math.floor((Date.now()-t0)/1000));},1000);
+say('Здравствуйте! Вы позвонили Алихану Кобландыулы. Выберите раздел на клавиатуре, ноль соединит с оператором.');
+}
+function hang(){
+state='end';clearInterval(tick);$('#dur').textContent='Длительность '+mmss(Math.floor((Date.now()-t0)/1000));show('#s-end');closeSheet();
+}
+function render(k){
+cur=k;view.innerHTML=V[k]();panel.scrollTop=0;
+document.querySelectorAll('.k').forEach(b=>b.classList.toggle('cur',b.dataset.k===k));
+if(mob.matches&&k!=='*')panel.classList.add('open');
+}
+function closeSheet(){panel.classList.remove('open');}
+function press(k){
+tone(k);
+const b=document.querySelector('.k[data-k="'+(k==='#'?'\\#':k)+'"]');
+if(b){b.classList.add('on');setTimeout(()=>b.classList.remove('on'),160);}
+if(state==='in'&&k!=='#')accept();
+if(state==='call')say(k==='*'?'Главное меню. Выберите раздел.':'Раздел «'+TTL[k]+'».');
+if(k==='*'&&mob.matches){closeSheet();render('*');return;}
+render(k);
+}
+function typeA(el,text){
+if(reduce){el.textContent=text;return;}
+let i=0;const t=setInterval(()=>{el.textContent=text.slice(0,i+=2);if(i>=text.length){el.textContent=text;clearInterval(t);}},16);
+}
+document.addEventListener('click',e=>{
+const t=e.target.closest('button,[data-k]');if(!t)return;
+if(t.dataset.k){press(t.dataset.k);return;}
+if(t.id==='accept'){tone('5');accept();return;}
+if(t.id==='hang'){hang();return;}
+if(t.id==='redial'){accept();return;}
+if(t.id==='close'){closeSheet();return;}
+if(t.id==='snd'){sound=!sound;t.textContent='Звук: '+(sound?'вкл':'выкл');t.setAttribute('aria-pressed',sound);if(sound)tone('1');return;}
+if(t.id==='pdf'){render('#');setTimeout(()=>window.print(),60);return;}
+if(t.dataset.ask){const i=+t.dataset.ask;if(asked.includes(i))return;asked.push(i);t.disabled=true;const c=$('#chat');c.insertAdjacentHTML('beforeend','<div class="q">'+FAQ[i][0]+'</div><div class="a"></div>');typeA(c.lastElementChild,FAQ[i][1]);return;}
+if(t.dataset.q1){qz.a=t.dataset.q1;render('5');return;}
+if(t.dataset.q2){qz.b=t.dataset.q2;render('5');return;}
+if(t.dataset.qr){qz={a:null};render('5');return;}
+if(t.dataset.tvr){tv={i:0,score:0,done:false};render('8');return;}
+if(t.dataset.tv){const q=TV[tv.i],a=+t.dataset.tv,ok=a===q[2];if(ok)tv.score++;
+document.querySelectorAll('#tvo .opt').forEach((b,i)=>{b.disabled=true;if(i===q[2])b.classList.add('ok');else if(i===a)b.classList.add('no');});
+const x=$('#tvx');x.innerHTML='<b class="ok-t">'+(ok?'Верно.':'Не совсем.')+'</b> '+q[3]+'<br><br><button class="opt" data-tvn="1">'+(tv.i<TV.length-1?'Следующий вопрос':'Итог')+'</button>';return;}
+if(t.dataset.tvn){tv.i++;if(tv.i>=TV.length)tv.done=true;render('8');return;}
+if(t.dataset.copy){const v=t.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>{$('#cp').textContent='Скопировано: '+v;},()=>{$('#cp').textContent=v;});return;}
+});
+document.addEventListener('keydown',e=>{
+if(e.ctrlKey||e.metaKey||e.altKey)return;
+if(KEYS.includes(e.key)){e.preventDefault();press(e.key);return;}
+if(e.key==='Enter'&&state==='in'&&e.target===document.body){accept();return;}
+if(e.key==='Escape')closeSheet();
+});
+const v=new URLSearchParams(location.search).get('v');
+if(v)$('#greet').textContent='Для команды «'+v.trim().slice(0,40)+'»';
+const clk=()=>{const d=new Date();$('#clock').textContent=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');};
+clk();setInterval(clk,30000);
+render('*');
+}
+</script>
+</body>
+</html>
